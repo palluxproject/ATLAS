@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ATLAS</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="auth" hidden>
+    <form id="auth-form">
+      <h1>ATLAS</h1>
+      <p>Explore the economies of India, the United States, China, Japan and Germany.</p>
+      <label>Email <input name="email" type="email" autocomplete="email" required></label>
+      <label>Password <input name="password" type="password" autocomplete="current-password" minlength="8" required></label>
+      <p id="auth-error" class="error" role="alert"></p>
+      <button class="primary" name="action" value="login">Sign in</button>
+      <button name="action" value="register">Create account</button>
+    </form>
+  </div>
+
+  <div id="app" hidden>
+    <header>
+      <strong class="brand">ATLAS</strong>
+      <label>Colour map by <select id="indicator"></select></label>
+      <label>Year <select id="year"></select></label>
+      <input id="search" list="country-list" placeholder="Search countries" aria-label="Search countries">
+      <datalist id="country-list"></datalist>
+      <nav>
+        <button data-view="compare">Compare</button>
+        <button data-view="simulate">Simulate</button>
+        <button data-view="saved">Saved</button>
+        <button data-view="model">Model accuracy</button>
+        <button id="logout">Sign out</button>
+      </nav>
+    </header>
+
+    <main>
+      <svg id="map" role="group" aria-label="World map"></svg>
+      <div id="tooltip" hidden></div>
+      <div id="legend"></div>
+      <div id="zoom">
+        <button data-zoom="in" aria-label="Zoom in">+</button>
+        <button data-zoom="out" aria-label="Zoom out">−</button>
+        <button data-zoom="reset">Reset</button>
+      </div>
+      <aside id="panel" aria-live="polite">
+        <button id="close" aria-label="Close panel">×</button>
+        <div id="panel-body"></div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="vendor/d3.min.js"></script>
+  <script src="vendor/topojson-client.min.js"></script>
+  <script src="vendor/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
